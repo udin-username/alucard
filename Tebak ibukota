@@ -1,0 +1,62 @@
+import random
+
+def permainan_tebak_negara_dasar():
+    # Daftar negara dan ibukotanya
+    negara_ibukota = {
+        "Indonesia": "Jakarta",
+        "Malaysia": "Kuala Lumpur",
+        "Singapura": "Singapura",
+        "Thailand": "Bangkok",
+        "Vietnam": "Hanoi",
+        "Filipina": "Manila",
+        "Jepang": "Tokyo",
+        "Korea Selatan": "Seoul",
+        "China": "Beijing",
+        "India": "New Delhi",
+        "Amerika Serikat": "Washington DC",
+        "Inggris": "London",
+        "Prancis": "Paris",
+        "Jerman": "Berlin",
+        "Italia": "Roma"
+    }
+    
+    print("🎮 PERMAINAN TEBAK IBUKOTA NEGARA 🎮")
+    print("=" * 40)
+    print("Tebak ibukota dari negara yang diberikan!")
+    print("=" * 40)
+    
+    score = 0
+    total_soal = 5
+    
+    # Acak 5 negara dari daftar
+    negara_acak = random.sample(list(negara_ibukota.keys()), total_soal)
+    
+    for i, negara in enumerate(negara_acak, 1):
+        print(f"\nSoal {i}/{total_soal}")
+        print(f"Negara: {negara}")
+        
+        jawaban = input("Ibukota: ").strip()
+        ibukota_benar = negara_ibukota[negara]
+        
+        if jawaban.lower() == ibukota_benar.lower():
+            print("✅ Benar!")
+            score += 1
+        else:
+            print(f"❌ Salah! Ibukota {negara} adalah {ibukota_benar}")
+    
+    print("\n" + "=" * 40)
+    print("HASIL AKHIR")
+    print(f"Skor Anda: {score}/{total_soal}")
+    
+    if score == total_soal:
+        print("🎉 Excellent! Semua jawaban benar!")
+    elif score >= total_soal * 0.7:
+        print("👍 Bagus! Hampir sempurna!")
+    elif score >= total_soal * 0.5:
+        print("😊 Lumayan! Tetap semangat belajar!")
+    else:
+        print("📚 Ayo belajar lagi tentang negara-negara!")
+
+# Jalankan permainan
+if __name__ == "__main__":
+    permainan_tebak_negara_dasar()
